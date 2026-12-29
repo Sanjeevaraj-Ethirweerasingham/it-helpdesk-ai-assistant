@@ -2,6 +2,7 @@ import csv
 import json
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 from generate_dataset import rows
@@ -52,3 +53,11 @@ def test_bad_model_is_rejected_locally():
                             env={"PATH": "/usr/bin:/bin", "PYTHON": sys.executable})
     assert result.returncode == 0, result.stdout + result.stderr
     assert "REJECTED bad-candidate" in result.stderr
+
+
+def test_training_writes_the_archive_the_pipeline_expects(tmp_path):
+    archive = tmp_path / "model.tar.gz"
+    environment = {"TRIAGE_MODEL_DIR": str(tmp_path / "model"), "TRIAGE_ARCHIVE_PATH": str(archive)}
+    subprocess.run([sys.executable, ROOT / "src/train.py"], check=True, capture_output=True, env=environment)
+    with tarfile.open(archive) as files:
+        assert sorted(files.getnames()) == ["incident_classifier.joblib", "model-version.txt"]

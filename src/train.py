@@ -2,6 +2,7 @@
 
 import os
 import random
+import tarfile
 from pathlib import Path
 
 import joblib
