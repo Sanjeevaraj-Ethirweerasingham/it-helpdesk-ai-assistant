@@ -75,7 +75,7 @@ data_digest=$(sha256sum data/incidents.csv | cut -d ' ' -f 1)
 data_uri="s3://$bucket/training-data/$data_digest/incidents.csv"
 python3 scripts/pipeline-definition.py "$bucket" "$data_uri" "$training_image" \
   "$serving_image" "$job_role" "$registry_stack" "$version" \
-  "${TRIAGE_TRAINING_INSTANCE_TYPE:-ml.g6.xlarge}" \
+  "${TRIAGE_TRAINING_INSTANCE_TYPE:-ml.t3.medium}" \
   "${TRIAGE_EVALUATION_INSTANCE_TYPE:-ml.t3.medium}" \
   "${TRIAGE_INSTANCE_TYPE:-ml.t2.medium}" > "$definition"
 definition_digest=$(sha256sum "$definition" | cut -d ' ' -f 1)

@@ -32,4 +32,8 @@ model.fit(X_train, y_train)
 model_dir.mkdir(parents=True, exist_ok=True)
 joblib.dump(model, model_dir / "incident_classifier.joblib")
 (model_dir / "model-version.txt").write_text(f"{version}\n", encoding="utf-8")
+if archive_path := os.environ.get("TRIAGE_ARCHIVE_PATH"):
+    with tarfile.open(archive_path, "w:gz") as archive:
+        for name in ("incident_classifier.joblib", "model-version.txt"):
+            archive.add(model_dir / name, arcname=name)
 print(f"Train rows: {len(X_train)} | held-out rows: {len(X_test)} | version: {version}")

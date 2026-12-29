@@ -11,7 +11,18 @@ from pathlib import Path
 
 limits = json.loads((Path(__file__).resolve().parents[1] / "config" / "quality-gate.json").read_text())
 
-model_uri = {"Get": "Steps.TrainModel.ModelArtifacts.S3ModelArtifacts"}
+model_prefix = {
+    "Std:Join": {
+        "On": "/",
+        "Values": [f"s3://{bucket}/training-output", {"Get": "Execution.PipelineExecutionId"}],
+    }
+}
+model_uri = {
+    "Std:Join": {
+        "On": "/",
+        "Values": [*model_prefix["Std:Join"]["Values"], "model.tar.gz"],
+    }
+}
 report_prefix = {
     "Std:Join": {
         "On": "/",
@@ -24,31 +35,6 @@ report_uri = {
         "Values": [*report_prefix["Std:Join"]["Values"], "evaluation.json"],
     }
 }
-
-training = {
-    "Name": "TrainModel",
-    "Type": "Training",
-    "Arguments": {
-        "RoleArn": job_role,
-        "AlgorithmSpecification": {"TrainingImage": training_image, "TrainingInputMode": "File"},
-        "InputDataConfig": [{
-            "ChannelName": "train",
-            "DataSource": {"S3DataSource": {
-                "S3DataType": "S3Prefix",
-                "S3Uri": dataset_uri,
-                "S3DataDistributionType": "FullyReplicated",
-            }},
-        }],
-        "OutputDataConfig": {"S3OutputPath": f"s3://{bucket}/training-output"},
-        "ResourceConfig": {"InstanceType": training_type, "InstanceCount": 1, "VolumeSizeInGB": 10},
-        "StoppingCondition": {"MaxRuntimeInSeconds": 900},
-        "Environment": {
-            "TRIAGE_MODEL_VERSION": version,
-        },
-        "EnableNetworkIsolation": True,
-    },
-}
-
 
 def processing_input(name, uri):
     return {
@@ -63,8 +49,42 @@ def processing_input(name, uri):
     }
 
 
+# Training runs as a Processing job because new AWS accounts have a training-job quota of 0.
+training = {
+    "Name": "TrainModel",
+    "Type": "Processing",
+    "Arguments": {
+        "RoleArn": job_role,
+        "AppSpecification": {
+            "ImageUri": training_image,
+            "ContainerEntrypoint": ["python", "/opt/program/train.py"],
+        },
+        "Environment": {
+            "TRIAGE_MODEL_VERSION": version,
+            "TRIAGE_DATA_PATH": "/opt/ml/processing/data/incidents.csv",
+            "TRIAGE_MODEL_DIR": "/tmp/model",
+            "TRIAGE_ARCHIVE_PATH": "/opt/ml/processing/model/model.tar.gz",
+        },
+        "ProcessingInputs": [processing_input("data", dataset_uri)],
+        "ProcessingResources": {
+            "ClusterConfig": {"InstanceCount": 1, "InstanceType": training_type, "VolumeSizeInGB": 10}
+        },
+        "ProcessingOutputConfig": {"Outputs": [{
+            "OutputName": "model",
+            "S3Output": {
+                "S3Uri": model_prefix,
+                "LocalPath": "/opt/ml/processing/model",
+                "S3UploadMode": "EndOfJob",
+            },
+        }]},
+        "NetworkConfig": {"EnableNetworkIsolation": True},
+        "StoppingCondition": {"MaxRuntimeInSeconds": 900},
+    },
+}
+
 evaluation = {
     "Name": "EvaluateModel",
+    "DependsOn": ["TrainModel"],
     "Type": "Processing",
     "PropertyFiles": [{
         "PropertyFileName": "EvaluationReport",

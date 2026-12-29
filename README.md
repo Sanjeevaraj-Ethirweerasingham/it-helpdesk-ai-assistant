@@ -60,8 +60,8 @@ bash scripts/call-assistant.sh events/incident.json
 To show a failure path, redeploy with `bash scripts/deploy-assistant.sh model_unavailable`
 (also `invalid_output` or `unsafe_output`), then go back with `bash scripts/deploy-assistant.sh none`.
 
-The default training machine is `ml.g6.xlarge` because new accounts have no quota for small CPU training
-machines. The model does not use the GPU. Set `TRIAGE_TRAINING_INSTANCE_TYPE=ml.t3.large` where quota allows.
+Training runs as a SageMaker **Processing** job inside the pipeline, not as a Training job. New AWS accounts have a
+Training-job quota of 0, and this model trains in seconds on a small CPU machine. The steps, inputs and outputs are the same.
 
 ## Clean up
 
