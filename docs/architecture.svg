@@ -4,7 +4,7 @@
 <style>.b{stroke-width:2;rx:8}.t{font-size:18px;font-weight:bold;fill:#1d2b3a;text-anchor:middle}.s{font-size:15px;fill:#3d4f61;text-anchor:middle}.h{font-size:21px;font-weight:bold;fill:#1d2b3a}.l{stroke:#33475b;stroke-width:2.5;fill:none;marker-end:url(#a)}.e{stroke:#b3372b;stroke-width:2.5;fill:none;stroke-dasharray:7 5;marker-end:url(#r)}.m{font-size:14px;fill:#33475b;text-anchor:middle}</style></defs>
 <rect width="1400" height="820" fill="#fff"/>
 <rect x="20" y="20" width="1360" height="350" rx="12" fill="#f3f7fb" stroke="#c4d3e0"/><text x="40" y="54" class="h">1. Build and release the ML model</text>
-<rect x="20" y="395" width="1360" height="405" rx="12" fill="#f5faf5" stroke="#c6dcc8"/><text x="40" y="429" class="h">2. Handle one incident</text>
+<rect x="20" y="395" width="1360" height="405" rx="12" fill="#f5faf5" stroke="#c6dcc8"/><text x="160" y="429" class="h">2. Handle one incident</text>
 <g fill="#dbe9f7" stroke="#3f74a8"><rect class="b" x="50" y="90" width="170" height="80"/><rect class="b" x="290" y="90" width="170" height="80"/><rect class="b" x="530" y="90" width="170" height="80"/><rect class="b" x="770" y="90" width="190" height="80"/><rect class="b" x="1090" y="90" width="230" height="80"/></g>
 <text x="135" y="125" class="t">Data and images</text><text x="135" y="149" class="s">S3 and ECR</text>
 <text x="375" y="125" class="t">Train</text><text x="375" y="149" class="s">SageMaker job</text>
