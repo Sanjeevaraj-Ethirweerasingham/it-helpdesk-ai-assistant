@@ -31,17 +31,17 @@ Resources:
           - {Type: PROMPT_ATTACK, InputStrength: MEDIUM, OutputStrength: NONE}
       SensitiveInformationPolicyConfig:
         PiiEntitiesConfig:
-          - {Type: NAME, Action: ANONYMIZE}
-          - {Type: EMAIL, Action: ANONYMIZE}
-          - {Type: PHONE, Action: ANONYMIZE}
-          - {Type: ADDRESS, Action: ANONYMIZE}
-          - {Type: PASSWORD, Action: ANONYMIZE}
-          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK}
+          - {Type: NAME, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: EMAIL, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: PHONE, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: ADDRESS, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: PASSWORD, Action: ANONYMIZE, InputEnabled: true, InputAction: ANONYMIZE, OutputEnabled: true, OutputAction: ANONYMIZE}
+          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK, InputEnabled: true, InputAction: BLOCK, OutputEnabled: true, OutputAction: BLOCK}
   GuardrailRelease:
     Type: AWS::Bedrock::GuardrailVersion
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: Version used by the assistant
+      Description: Masks personal data on input and output
   ReviewQueue:
     Type: AWS::SQS::Queue
     Properties:
