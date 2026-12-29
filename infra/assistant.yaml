@@ -7,7 +7,7 @@ Parameters:
   ModelId:
     Type: String
     Description: Bedrock model or inference profile id used through the Converse API
-    Default: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    Default: amazon.nova-lite-v1:0
   FaultMode:
     Type: String
     Description: Test only. Forces one failure so the safe path can be demonstrated.
