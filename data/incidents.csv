@@ -1,0 +1,481 @@
+text,label,group
+VPN will not connect since this morning.,network,network-00
+VPN will not connect since yesterday. This is urgent.,network,network-00
+VPN will not connect today. Not urgent.,network,network-00
+VPN will not connect since the weekend.,network,network-00
+VPN will not connect today. Please help.,network,network-00
+VPN will not connect for the last hour. Not urgent.,network,network-00
+The wifi keeps dropping at the Kandy branch today. Several people are affected.,network,network-01
+The wifi keeps dropping at the Kandy branch since yesterday. A client meeting starts soon.,network,network-01
+The wifi keeps dropping at the head office since this morning. A client meeting starts soon.,network,network-01
+The wifi keeps dropping at the Colombo office today. Several people are affected.,network,network-01
+The wifi keeps dropping at the head office since this morning. Not urgent.,network,network-01
+The wifi keeps dropping at the warehouse since yesterday. Please help.,network,network-01
+Internet is very slow at the second floor since yesterday. A client meeting starts soon.,network,network-02
+Internet is very slow at the Colombo office for the last hour. A client meeting starts soon.,network,network-02
+Internet is very slow at the Kandy branch after lunch. A client meeting starts soon.,network,network-02
+Internet is very slow at the second floor today. Please help.,network,network-02
+Internet is very slow at the warehouse today. This is urgent.,network,network-02
+Internet is very slow at the head office after lunch. Please help.,network,network-02
+"I cannot reach any shared drive from the second floor, the network seems down.",network,network-03
+"I cannot reach any shared drive from the Galle branch, the network seems down. A client meeting starts soon.",network,network-03
+"I cannot reach any shared drive from the warehouse, the network seems down. A client meeting starts soon.",network,network-03
+"I cannot reach any shared drive from the head office, the network seems down. Several people are affected.",network,network-03
+"I cannot reach any shared drive from the Kandy branch, the network seems down. Please help.",network,network-03
+"I cannot reach any shared drive from the second floor, the network seems down. Several people are affected.",network,network-03
+VPN connection drops every few minutes when working from home. This is urgent.,network,network-04
+VPN connection drops every few minutes when working from home.,network,network-04
+VPN connection drops every few minutes when working from home. Not urgent.,network,network-04
+VPN connection drops every few minutes when working from home. Several people are affected.,network,network-04
+VPN connection drops every few minutes when working from home. Please help.,network,network-04
+VPN connection drops every few minutes when working from home. A client meeting starts soon.,network,network-04
+No network connection on the wired port at my desk in the Colombo office. Several people are affected.,network,network-05
+No network connection on the wired port at my desk in the Colombo office. Please help.,network,network-05
+No network connection on the wired port at my desk in the warehouse. Please help.,network,network-05
+No network connection on the wired port at my desk in the Kandy branch. This is urgent.,network,network-05
+No network connection on the wired port at my desk in the warehouse. Several people are affected.,network,network-05
+No network connection on the wired port at my desk in the Galle branch. This is urgent.,network,network-05
+Video calls freeze because the connection is unstable at the warehouse.,network,network-06
+Video calls freeze because the connection is unstable at the Colombo office. This is urgent.,network,network-06
+Video calls freeze because the connection is unstable at the warehouse. A client meeting starts soon.,network,network-06
+Video calls freeze because the connection is unstable at the Kandy branch. Please help.,network,network-06
+Video calls freeze because the connection is unstable at the second floor. Several people are affected.,network,network-06
+Video calls freeze because the connection is unstable at the head office. Several people are affected.,network,network-06
+DNS lookups are failing at the Kandy branch since this morning. A client meeting starts soon.,network,network-07
+DNS lookups are failing at the warehouse since yesterday.,network,network-07
+DNS lookups are failing at the Kandy branch since this morning.,network,network-07
+DNS lookups are failing at the warehouse since yesterday. A client meeting starts soon.,network,network-07
+DNS lookups are failing at the Kandy branch since the weekend. This is urgent.,network,network-07
+DNS lookups are failing at the Kandy branch for the last hour. Several people are affected.,network,network-07
+High packet loss between the Colombo office and the data centre today. Several people are affected.,network,network-08
+High packet loss between the head office and the data centre for the last hour. Please help.,network,network-08
+High packet loss between the Colombo office and the data centre for the last hour. Please help.,network,network-08
+High packet loss between the Kandy branch and the data centre since yesterday. This is urgent.,network,network-08
+High packet loss between the Kandy branch and the data centre for the last hour. This is urgent.,network,network-08
+High packet loss between the Kandy branch and the data centre since this morning. Several people are affected.,network,network-08
+The Colombo office has lost internet access completely. Not urgent.,network,network-09
+The Kandy branch has lost internet access completely. Several people are affected.,network,network-09
+The Kandy branch has lost internet access completely.,network,network-09
+The Colombo office has lost internet access completely. A client meeting starts soon.,network,network-09
+The head office has lost internet access completely. Please help.,network,network-09
+The Kandy branch has lost internet access completely. A client meeting starts soon.,network,network-09
+Wireless signal is weak in the meeting room at the warehouse. Not urgent.,network,network-10
+Wireless signal is weak in the meeting room at the Colombo office. Not urgent.,network,network-10
+Wireless signal is weak in the meeting room at the Colombo office.,network,network-10
+Wireless signal is weak in the meeting room at the warehouse. Please help.,network,network-10
+Wireless signal is weak in the meeting room at the Colombo office. This is urgent.,network,network-10
+Wireless signal is weak in the meeting room at the warehouse. Several people are affected.,network,network-10
+Remote desktop times out because the VPN tunnel is slow since yesterday. Please help.,network,network-11
+Remote desktop times out because the VPN tunnel is slow after lunch. Several people are affected.,network,network-11
+Remote desktop times out because the VPN tunnel is slow after lunch.,network,network-11
+Remote desktop times out because the VPN tunnel is slow since the weekend.,network,network-11
+Remote desktop times out because the VPN tunnel is slow after lunch. This is urgent.,network,network-11
+Remote desktop times out because the VPN tunnel is slow after lunch. A client meeting starts soon.,network,network-11
+Cannot get an IP address when I plug in the network cable. A client meeting starts soon.,network,network-12
+Cannot get an IP address when I plug in the network cable.,network,network-12
+Cannot get an IP address when I plug in the network cable. Not urgent.,network,network-12
+Cannot get an IP address when I plug in the network cable. Please help.,network,network-12
+Cannot get an IP address when I plug in the network cable. This is urgent.,network,network-12
+Cannot get an IP address when I plug in the network cable. Several people are affected.,network,network-12
+Guest wifi is not showing up at the Colombo office since this morning. Please help.,network,network-13
+Guest wifi is not showing up at the Galle branch since the weekend. Not urgent.,network,network-13
+Guest wifi is not showing up at the Kandy branch since this morning. A client meeting starts soon.,network,network-13
+Guest wifi is not showing up at the Galle branch since yesterday. Please help.,network,network-13
+Guest wifi is not showing up at the Galle branch since the weekend. Several people are affected.,network,network-13
+Guest wifi is not showing up at the Kandy branch since yesterday. This is urgent.,network,network-13
+The firewall seems to block our supplier website today. A client meeting starts soon.,network,network-14
+The firewall seems to block our supplier website since yesterday. Please help.,network,network-14
+The firewall seems to block our supplier website for the last hour. This is urgent.,network,network-14
+The firewall seems to block our supplier website after lunch. This is urgent.,network,network-14
+The firewall seems to block our supplier website since yesterday. Several people are affected.,network,network-14
+The firewall seems to block our supplier website after lunch. A client meeting starts soon.,network,network-14
+Network switch at the second floor is offline since the weekend. A client meeting starts soon.,network,network-15
+Network switch at the Galle branch is offline since yesterday. Not urgent.,network,network-15
+Network switch at the Colombo office is offline since the weekend. Several people are affected.,network,network-15
+Network switch at the head office is offline since the weekend. Not urgent.,network,network-15
+Network switch at the warehouse is offline since yesterday. A client meeting starts soon.,network,network-15
+Network switch at the Colombo office is offline since the weekend. Not urgent.,network,network-15
+Browser says no internet but the wifi icon shows connected.,network,network-16
+Browser says no internet but the wifi icon shows connected. Please help.,network,network-16
+Browser says no internet but the wifi icon shows connected. A client meeting starts soon.,network,network-16
+Browser says no internet but the wifi icon shows connected. This is urgent.,network,network-16
+Browser says no internet but the wifi icon shows connected. Several people are affected.,network,network-16
+Browser says no internet but the wifi icon shows connected. Not urgent.,network,network-16
+Latency to the cloud servers is very high from the Colombo office today. Several people are affected.,network,network-17
+Latency to the cloud servers is very high from the Kandy branch since this morning. A client meeting starts soon.,network,network-17
+Latency to the cloud servers is very high from the Kandy branch for the last hour. A client meeting starts soon.,network,network-17
+Latency to the cloud servers is very high from the Galle branch for the last hour. A client meeting starts soon.,network,network-17
+Latency to the cloud servers is very high from the Colombo office today. Not urgent.,network,network-17
+Latency to the cloud servers is very high from the Kandy branch today.,network,network-17
+Connection to the office network fails with a gateway timeout since yesterday. This is urgent.,network,network-18
+Connection to the office network fails with a gateway timeout since yesterday. Several people are affected.,network,network-18
+Connection to the office network fails with a gateway timeout since yesterday. Not urgent.,network,network-18
+Connection to the office network fails with a gateway timeout after lunch.,network,network-18
+Connection to the office network fails with a gateway timeout since the weekend. Please help.,network,network-18
+Connection to the office network fails with a gateway timeout since yesterday.,network,network-18
+The router at the Colombo office keeps restarting and everyone loses connection. A client meeting starts soon.,network,network-19
+The router at the warehouse keeps restarting and everyone loses connection. A client meeting starts soon.,network,network-19
+The router at the second floor keeps restarting and everyone loses connection.,network,network-19
+The router at the Colombo office keeps restarting and everyone loses connection. Several people are affected.,network,network-19
+The router at the Galle branch keeps restarting and everyone loses connection. Several people are affected.,network,network-19
+The router at the head office keeps restarting and everyone loses connection. Please help.,network,network-19
+My office computer will not turn on since the weekend. Several people are affected.,hardware,hardware-00
+My desktop will not turn on since the weekend. A client meeting starts soon.,hardware,hardware-00
+My office computer will not turn on after lunch. Several people are affected.,hardware,hardware-00
+My workstation will not turn on since the weekend. Please help.,hardware,hardware-00
+My office computer will not turn on for the last hour. A client meeting starts soon.,hardware,hardware-00
+My workstation will not turn on after lunch. A client meeting starts soon.,hardware,hardware-00
+The laptop screen is flickering today. A client meeting starts soon.,hardware,hardware-01
+The office computer screen is flickering since yesterday.,hardware,hardware-01
+The office computer screen is flickering since the weekend. This is urgent.,hardware,hardware-01
+The laptop screen is flickering today. Several people are affected.,hardware,hardware-01
+The desktop screen is flickering after lunch. This is urgent.,hardware,hardware-01
+The office computer screen is flickering today. Not urgent.,hardware,hardware-01
+The printer at the warehouse has a paper jam that will not clear. A client meeting starts soon.,hardware,hardware-02
+The printer at the Galle branch has a paper jam that will not clear. Several people are affected.,hardware,hardware-02
+The printer at the Galle branch has a paper jam that will not clear.,hardware,hardware-02
+The printer at the Galle branch has a paper jam that will not clear. Please help.,hardware,hardware-02
+The printer at the Kandy branch has a paper jam that will not clear. Please help.,hardware,hardware-02
+The printer at the second floor has a paper jam that will not clear. Not urgent.,hardware,hardware-02
+Keyboard keys are stuck on my workstation. A client meeting starts soon.,hardware,hardware-03
+Keyboard keys are stuck on my desktop.,hardware,hardware-03
+Keyboard keys are stuck on my workstation.,hardware,hardware-03
+Keyboard keys are stuck on my laptop. Please help.,hardware,hardware-03
+Keyboard keys are stuck on my office computer. A client meeting starts soon.,hardware,hardware-03
+Keyboard keys are stuck on my workstation. This is urgent.,hardware,hardware-03
+My office computer battery drains within an hour and it gets hot.,hardware,hardware-04
+My laptop battery drains within an hour and it gets hot. Please help.,hardware,hardware-04
+My laptop battery drains within an hour and it gets hot. Not urgent.,hardware,hardware-04
+My desktop battery drains within an hour and it gets hot. Not urgent.,hardware,hardware-04
+My workstation battery drains within an hour and it gets hot. Several people are affected.,hardware,hardware-04
+My laptop battery drains within an hour and it gets hot. A client meeting starts soon.,hardware,hardware-04
+The monitor shows no picture when plugged into my desktop.,hardware,hardware-05
+The monitor shows no picture when plugged into my laptop.,hardware,hardware-05
+The monitor shows no picture when plugged into my office computer. Please help.,hardware,hardware-05
+The monitor shows no picture when plugged into my workstation. This is urgent.,hardware,hardware-05
+The monitor shows no picture when plugged into my desktop. Not urgent.,hardware,hardware-05
+The monitor shows no picture when plugged into my workstation. Please help.,hardware,hardware-05
+The workstation fan is very loud and it overheats since this morning. Several people are affected.,hardware,hardware-06
+The office computer fan is very loud and it overheats for the last hour. A client meeting starts soon.,hardware,hardware-06
+The office computer fan is very loud and it overheats since this morning. Not urgent.,hardware,hardware-06
+The laptop fan is very loud and it overheats after lunch. Not urgent.,hardware,hardware-06
+The laptop fan is very loud and it overheats since yesterday. Please help.,hardware,hardware-06
+The desktop fan is very loud and it overheats after lunch. Not urgent.,hardware,hardware-06
+Mouse stopped working on my workstation since the weekend. Please help.,hardware,hardware-07
+Mouse stopped working on my office computer since the weekend. Several people are affected.,hardware,hardware-07
+Mouse stopped working on my workstation for the last hour. A client meeting starts soon.,hardware,hardware-07
+Mouse stopped working on my workstation today.,hardware,hardware-07
+Mouse stopped working on my office computer today. Several people are affected.,hardware,hardware-07
+Mouse stopped working on my workstation since this morning. Several people are affected.,hardware,hardware-07
+I dropped my laptop and the screen is cracked.,hardware,hardware-08
+I dropped my laptop and the screen is cracked. Several people are affected.,hardware,hardware-08
+I dropped my office computer and the screen is cracked. A client meeting starts soon.,hardware,hardware-08
+I dropped my workstation and the screen is cracked.,hardware,hardware-08
+I dropped my desktop and the screen is cracked. Please help.,hardware,hardware-08
+I dropped my laptop and the screen is cracked. A client meeting starts soon.,hardware,hardware-08
+The docking station does not detect my monitor for the last hour.,hardware,hardware-09
+The docking station does not detect my monitor since this morning. Please help.,hardware,hardware-09
+The docking station does not detect my monitor after lunch. Not urgent.,hardware,hardware-09
+The docking station does not detect my monitor for the last hour. Several people are affected.,hardware,hardware-09
+The docking station does not detect my monitor since yesterday. Several people are affected.,hardware,hardware-09
+The docking station does not detect my monitor after lunch. Several people are affected.,hardware,hardware-09
+The printer at the Colombo office prints blank pages after lunch. Please help.,hardware,hardware-10
+The printer at the Kandy branch prints blank pages for the last hour. Not urgent.,hardware,hardware-10
+The printer at the Galle branch prints blank pages since the weekend. Not urgent.,hardware,hardware-10
+The printer at the Galle branch prints blank pages since yesterday. Please help.,hardware,hardware-10
+The printer at the Kandy branch prints blank pages for the last hour.,hardware,hardware-10
+The printer at the second floor prints blank pages for the last hour. Several people are affected.,hardware,hardware-10
+The workstation makes a clicking noise and the hard drive may be failing. This is urgent.,hardware,hardware-11
+The office computer makes a clicking noise and the hard drive may be failing.,hardware,hardware-11
+The desktop makes a clicking noise and the hard drive may be failing. This is urgent.,hardware,hardware-11
+The office computer makes a clicking noise and the hard drive may be failing. A client meeting starts soon.,hardware,hardware-11
+The laptop makes a clicking noise and the hard drive may be failing. Please help.,hardware,hardware-11
+The laptop makes a clicking noise and the hard drive may be failing.,hardware,hardware-11
+The charger for my desktop is broken and it will not charge.,hardware,hardware-12
+The charger for my workstation is broken and it will not charge.,hardware,hardware-12
+The charger for my office computer is broken and it will not charge. A client meeting starts soon.,hardware,hardware-12
+The charger for my desktop is broken and it will not charge. Not urgent.,hardware,hardware-12
+The charger for my office computer is broken and it will not charge.,hardware,hardware-12
+The charger for my desktop is broken and it will not charge. This is urgent.,hardware,hardware-12
+The projector in the meeting room at the Kandy branch will not turn on. Please help.,hardware,hardware-13
+The projector in the meeting room at the Galle branch will not turn on.,hardware,hardware-13
+The projector in the meeting room at the second floor will not turn on. This is urgent.,hardware,hardware-13
+The projector in the meeting room at the Galle branch will not turn on. A client meeting starts soon.,hardware,hardware-13
+The projector in the meeting room at the second floor will not turn on. Several people are affected.,hardware,hardware-13
+The projector in the meeting room at the head office will not turn on.,hardware,hardware-13
+The webcam on my workstation shows a black picture after lunch. Not urgent.,hardware,hardware-14
+The webcam on my laptop shows a black picture today. Several people are affected.,hardware,hardware-14
+The webcam on my office computer shows a black picture today. Please help.,hardware,hardware-14
+The webcam on my desktop shows a black picture since yesterday. Not urgent.,hardware,hardware-14
+The webcam on my laptop shows a black picture since this morning. Please help.,hardware,hardware-14
+The webcam on my workstation shows a black picture for the last hour.,hardware,hardware-14
+The headset microphone is broken and nobody can hear me.,hardware,hardware-15
+The headset microphone is broken and nobody can hear me. This is urgent.,hardware,hardware-15
+The headset microphone is broken and nobody can hear me. Not urgent.,hardware,hardware-15
+The headset microphone is broken and nobody can hear me. Several people are affected.,hardware,hardware-15
+The headset microphone is broken and nobody can hear me. Please help.,hardware,hardware-15
+The headset microphone is broken and nobody can hear me. A client meeting starts soon.,hardware,hardware-15
+Water was spilled on my office computer keyboard today. Please help.,hardware,hardware-16
+Water was spilled on my office computer keyboard since this morning. Several people are affected.,hardware,hardware-16
+Water was spilled on my desktop keyboard since this morning. Please help.,hardware,hardware-16
+Water was spilled on my laptop keyboard for the last hour. This is urgent.,hardware,hardware-16
+Water was spilled on my workstation keyboard after lunch. Not urgent.,hardware,hardware-16
+Water was spilled on my laptop keyboard for the last hour. A client meeting starts soon.,hardware,hardware-16
+The barcode scanner at the head office is broken and will not power on. Please help.,hardware,hardware-17
+The barcode scanner at the Colombo office is broken and will not power on. This is urgent.,hardware,hardware-17
+The barcode scanner at the Kandy branch is broken and will not power on. This is urgent.,hardware,hardware-17
+The barcode scanner at the Galle branch is broken and will not power on. This is urgent.,hardware,hardware-17
+The barcode scanner at the Kandy branch is broken and will not power on. Please help.,hardware,hardware-17
+The barcode scanner at the Colombo office is broken and will not power on. A client meeting starts soon.,hardware,hardware-17
+A USB port on my laptop is loose and devices disconnect. Not urgent.,hardware,hardware-18
+A USB port on my laptop is loose and devices disconnect. A client meeting starts soon.,hardware,hardware-18
+A USB port on my laptop is loose and devices disconnect. This is urgent.,hardware,hardware-18
+A USB port on my office computer is loose and devices disconnect. Not urgent.,hardware,hardware-18
+A USB port on my office computer is loose and devices disconnect.,hardware,hardware-18
+A USB port on my desktop is loose and devices disconnect. A client meeting starts soon.,hardware,hardware-18
+The workstation shuts down by itself and the power light blinks since yesterday. A client meeting starts soon.,hardware,hardware-19
+The office computer shuts down by itself and the power light blinks since the weekend. Not urgent.,hardware,hardware-19
+The laptop shuts down by itself and the power light blinks since the weekend. Several people are affected.,hardware,hardware-19
+The desktop shuts down by itself and the power light blinks today. Not urgent.,hardware,hardware-19
+The workstation shuts down by itself and the power light blinks for the last hour. This is urgent.,hardware,hardware-19
+The laptop shuts down by itself and the power light blinks for the last hour. Several people are affected.,hardware,hardware-19
+The reporting tool crashes when I open a report for the last hour. A client meeting starts soon.,software,software-00
+The inventory app crashes when I open a report since yesterday. Please help.,software,software-00
+The inventory app crashes when I open a report since this morning.,software,software-00
+The CRM crashes when I open a report today. A client meeting starts soon.,software,software-00
+The finance dashboard crashes when I open a report since the weekend. Not urgent.,software,software-00
+The inventory app crashes when I open a report after lunch. Please help.,software,software-00
+The finance dashboard shows an error message when I save since the weekend. A client meeting starts soon.,software,software-01
+The CRM shows an error message when I save since the weekend. This is urgent.,software,software-01
+The HR portal shows an error message when I save since this morning. A client meeting starts soon.,software,software-01
+The CRM shows an error message when I save after lunch. Not urgent.,software,software-01
+The reporting tool shows an error message when I save since the weekend. Not urgent.,software,software-01
+The finance dashboard shows an error message when I save today. Please help.,software,software-01
+Excel freezes when I open a large file after lunch. Please help.,software,software-02
+Excel freezes when I open a large file since this morning. This is urgent.,software,software-02
+Excel freezes when I open a large file since yesterday. Please help.,software,software-02
+Excel freezes when I open a large file today. Not urgent.,software,software-02
+Excel freezes when I open a large file for the last hour. A client meeting starts soon.,software,software-02
+Excel freezes when I open a large file today. A client meeting starts soon.,software,software-02
+The HR portal is running very slowly after the latest update. This is urgent.,software,software-03
+The inventory app is running very slowly after the latest update. A client meeting starts soon.,software,software-03
+The inventory app is running very slowly after the latest update. Several people are affected.,software,software-03
+The finance dashboard is running very slowly after the latest update.,software,software-03
+The reporting tool is running very slowly after the latest update. Please help.,software,software-03
+The payroll system is running very slowly after the latest update. A client meeting starts soon.,software,software-03
+Outlook stopped syncing new emails since the weekend.,software,software-04
+Outlook stopped syncing new emails since yesterday. This is urgent.,software,software-04
+Outlook stopped syncing new emails since this morning.,software,software-04
+Outlook stopped syncing new emails since yesterday. Several people are affected.,software,software-04
+Outlook stopped syncing new emails since the weekend. Please help.,software,software-04
+Outlook stopped syncing new emails today.,software,software-04
+The HR portal gives a blank page after the update. A client meeting starts soon.,software,software-05
+The reporting tool gives a blank page after the update. Please help.,software,software-05
+The payroll system gives a blank page after the update. Several people are affected.,software,software-05
+The reporting tool gives a blank page after the update. Several people are affected.,software,software-05
+The CRM gives a blank page after the update.,software,software-05
+The payroll system gives a blank page after the update. Not urgent.,software,software-05
+I need a newer version of the CRM installed. A client meeting starts soon.,software,software-06
+I need a newer version of the reporting tool installed. Not urgent.,software,software-06
+I need a newer version of the finance dashboard installed. This is urgent.,software,software-06
+I need a newer version of the CRM installed. This is urgent.,software,software-06
+I need a newer version of the reporting tool installed. This is urgent.,software,software-06
+I need a newer version of the inventory app installed. Not urgent.,software,software-06
+The installation of the inventory app fails with an error code. This is urgent.,software,software-07
+The installation of the finance dashboard fails with an error code. Please help.,software,software-07
+The installation of the HR portal fails with an error code. A client meeting starts soon.,software,software-07
+The installation of the payroll system fails with an error code. Several people are affected.,software,software-07
+The installation of the reporting tool fails with an error code.,software,software-07
+The installation of the inventory app fails with an error code. Not urgent.,software,software-07
+The payroll system shows the wrong totals in the monthly report. Please help.,software,software-08
+The finance dashboard shows the wrong totals in the monthly report. This is urgent.,software,software-08
+The inventory app shows the wrong totals in the monthly report.,software,software-08
+The HR portal shows the wrong totals in the monthly report.,software,software-08
+The inventory app shows the wrong totals in the monthly report. Please help.,software,software-08
+The CRM shows the wrong totals in the monthly report. Not urgent.,software,software-08
+Teams crashes every time I share a file after lunch. Several people are affected.,software,software-09
+Teams crashes every time I share a file since the weekend.,software,software-09
+Teams crashes every time I share a file after lunch.,software,software-09
+Teams crashes every time I share a file after lunch. Please help.,software,software-09
+Teams crashes every time I share a file since this morning. Not urgent.,software,software-09
+Teams crashes every time I share a file since the weekend. Please help.,software,software-09
+The finance dashboard export to PDF creates a corrupted file. Please help.,software,software-10
+The reporting tool export to PDF creates a corrupted file. Please help.,software,software-10
+The HR portal export to PDF creates a corrupted file. Several people are affected.,software,software-10
+The CRM export to PDF creates a corrupted file. A client meeting starts soon.,software,software-10
+The CRM export to PDF creates a corrupted file. This is urgent.,software,software-10
+The payroll system export to PDF creates a corrupted file. A client meeting starts soon.,software,software-10
+The CRM closes unexpectedly while I am working. Not urgent.,software,software-11
+The reporting tool closes unexpectedly while I am working. This is urgent.,software,software-11
+The inventory app closes unexpectedly while I am working.,software,software-11
+The inventory app closes unexpectedly while I am working. This is urgent.,software,software-11
+The HR portal closes unexpectedly while I am working. This is urgent.,software,software-11
+The finance dashboard closes unexpectedly while I am working. This is urgent.,software,software-11
+A Windows update failed and the application will not start. Several people are affected.,software,software-12
+A Windows update failed and the application will not start. Not urgent.,software,software-12
+A Windows update failed and the application will not start.,software,software-12
+A Windows update failed and the application will not start. This is urgent.,software,software-12
+A Windows update failed and the application will not start. Please help.,software,software-12
+A Windows update failed and the application will not start. A client meeting starts soon.,software,software-12
+The search feature in the reporting tool returns no results since the weekend. A client meeting starts soon.,software,software-13
+The search feature in the inventory app returns no results for the last hour. Please help.,software,software-13
+The search feature in the inventory app returns no results since this morning. Please help.,software,software-13
+The search feature in the CRM returns no results since yesterday.,software,software-13
+The search feature in the inventory app returns no results after lunch. Not urgent.,software,software-13
+The search feature in the CRM returns no results since this morning. Please help.,software,software-13
+The finance dashboard does not load data and shows an exception since this morning. Please help.,software,software-14
+The inventory app does not load data and shows an exception after lunch. Several people are affected.,software,software-14
+The inventory app does not load data and shows an exception after lunch. This is urgent.,software,software-14
+The payroll system does not load data and shows an exception since the weekend. A client meeting starts soon.,software,software-14
+The CRM does not load data and shows an exception for the last hour. Not urgent.,software,software-14
+The finance dashboard does not load data and shows an exception since this morning.,software,software-14
+The antivirus software reports an update error for the last hour. Not urgent.,software,software-15
+The antivirus software reports an update error today. Several people are affected.,software,software-15
+The antivirus software reports an update error today. A client meeting starts soon.,software,software-15
+The antivirus software reports an update error today.,software,software-15
+The antivirus software reports an update error since the weekend. Please help.,software,software-15
+The antivirus software reports an update error since yesterday. Not urgent.,software,software-15
+The licence for the CRM expired and the application will not open.,software,software-16
+The licence for the payroll system expired and the application will not open. Not urgent.,software,software-16
+The licence for the finance dashboard expired and the application will not open. A client meeting starts soon.,software,software-16
+The licence for the HR portal expired and the application will not open. This is urgent.,software,software-16
+The licence for the finance dashboard expired and the application will not open. Please help.,software,software-16
+The licence for the CRM expired and the application will not open. Please help.,software,software-16
+The payroll system report button does nothing after the new release. Not urgent.,software,software-17
+The CRM report button does nothing after the new release. Several people are affected.,software,software-17
+The payroll system report button does nothing after the new release. This is urgent.,software,software-17
+The reporting tool report button does nothing after the new release. This is urgent.,software,software-17
+The reporting tool report button does nothing after the new release. A client meeting starts soon.,software,software-17
+The HR portal report button does nothing after the new release. Not urgent.,software,software-17
+The browser plugin needed for the reporting tool is not compatible with the new version. Please help.,software,software-18
+The browser plugin needed for the payroll system is not compatible with the new version. This is urgent.,software,software-18
+The browser plugin needed for the payroll system is not compatible with the new version. Several people are affected.,software,software-18
+The browser plugin needed for the inventory app is not compatible with the new version. A client meeting starts soon.,software,software-18
+The browser plugin needed for the finance dashboard is not compatible with the new version.,software,software-18
+The browser plugin needed for the HR portal is not compatible with the new version. Several people are affected.,software,software-18
+The CRM duplicates records every time I save a file.,software,software-19
+The inventory app duplicates records every time I save a file. Several people are affected.,software,software-19
+The HR portal duplicates records every time I save a file. Please help.,software,software-19
+The payroll system duplicates records every time I save a file. Not urgent.,software,software-19
+The CRM duplicates records every time I save a file. A client meeting starts soon.,software,software-19
+The finance dashboard duplicates records every time I save a file. This is urgent.,software,software-19
+I forgot my password for the reporting tool. This is urgent.,access,access-00
+I forgot my password for the HR portal. A client meeting starts soon.,access,access-00
+I forgot my password for the HR portal. This is urgent.,access,access-00
+I forgot my password for the reporting tool. Not urgent.,access,access-00
+I forgot my password for the payroll system.,access,access-00
+I forgot my password for the reporting tool. A client meeting starts soon.,access,access-00
+My account is locked after too many login attempts for the last hour. Not urgent.,access,access-01
+My account is locked after too many login attempts today. Not urgent.,access,access-01
+My account is locked after too many login attempts since yesterday. Please help.,access,access-01
+My account is locked after too many login attempts since this morning. Please help.,access,access-01
+My account is locked after too many login attempts for the last hour. Several people are affected.,access,access-01
+My account is locked after too many login attempts since the weekend. This is urgent.,access,access-01
+I need permission to view the CRM. Several people are affected.,access,access-02
+I need permission to view the finance dashboard.,access,access-02
+I need permission to view the inventory app. A client meeting starts soon.,access,access-02
+I need permission to view the CRM. This is urgent.,access,access-02
+I need permission to view the CRM. A client meeting starts soon.,access,access-02
+I need permission to view the inventory app. Several people are affected.,access,access-02
+The login code for two factor authentication never arrives.,access,access-03
+The login code for two factor authentication never arrives. Not urgent.,access,access-03
+The login code for two factor authentication never arrives. Several people are affected.,access,access-03
+The login code for two factor authentication never arrives. Please help.,access,access-03
+The login code for two factor authentication never arrives. A client meeting starts soon.,access,access-03
+The login code for two factor authentication never arrives. This is urgent.,access,access-03
+A new employee needs an account for the payroll system.,access,access-04
+A new employee needs an account for the HR portal. Several people are affected.,access,access-04
+A new employee needs an account for the CRM. Not urgent.,access,access-04
+A new employee needs an account for the inventory app. This is urgent.,access,access-04
+A new employee needs an account for the HR portal. Not urgent.,access,access-04
+A new employee needs an account for the inventory app. A client meeting starts soon.,access,access-04
+Access denied when I open the shared folder for the Galle branch. Please help.,access,access-05
+Access denied when I open the shared folder for the warehouse. Please help.,access,access-05
+Access denied when I open the shared folder for the warehouse. A client meeting starts soon.,access,access-05
+Access denied when I open the shared folder for the second floor. Not urgent.,access,access-05
+Access denied when I open the shared folder for the Kandy branch. This is urgent.,access,access-05
+Access denied when I open the shared folder for the Kandy branch. Several people are affected.,access,access-05
+My password expired and I cannot sign in for the last hour. Please help.,access,access-06
+My password expired and I cannot sign in since the weekend. Several people are affected.,access,access-06
+My password expired and I cannot sign in since yesterday. Not urgent.,access,access-06
+My password expired and I cannot sign in for the last hour. Not urgent.,access,access-06
+My password expired and I cannot sign in today. Please help.,access,access-06
+My password expired and I cannot sign in for the last hour. This is urgent.,access,access-06
+Please remove access to the finance dashboard for a staff member who left. This is urgent.,access,access-07
+Please remove access to the reporting tool for a staff member who left. Please help.,access,access-07
+Please remove access to the HR portal for a staff member who left. A client meeting starts soon.,access,access-07
+Please remove access to the reporting tool for a staff member who left. Not urgent.,access,access-07
+Please remove access to the finance dashboard for a staff member who left.,access,access-07
+Please remove access to the inventory app for a staff member who left. Please help.,access,access-07
+I changed my phone and the authenticator no longer works for sign in. A client meeting starts soon.,access,access-08
+I changed my phone and the authenticator no longer works for sign in. Not urgent.,access,access-08
+I changed my phone and the authenticator no longer works for sign in. Please help.,access,access-08
+I changed my phone and the authenticator no longer works for sign in.,access,access-08
+I changed my phone and the authenticator no longer works for sign in. Several people are affected.,access,access-08
+I changed my phone and the authenticator no longer works for sign in. This is urgent.,access,access-08
+I can log in to the finance dashboard but I do not have permission to approve requests. This is urgent.,access,access-09
+I can log in to the payroll system but I do not have permission to approve requests.,access,access-09
+I can log in to the payroll system but I do not have permission to approve requests. Please help.,access,access-09
+I can log in to the inventory app but I do not have permission to approve requests.,access,access-09
+I can log in to the payroll system but I do not have permission to approve requests. A client meeting starts soon.,access,access-09
+I can log in to the payroll system but I do not have permission to approve requests. Not urgent.,access,access-09
+My user account was disabled by mistake for the last hour. Please help.,access,access-10
+My user account was disabled by mistake since the weekend. Several people are affected.,access,access-10
+My user account was disabled by mistake after lunch. This is urgent.,access,access-10
+My user account was disabled by mistake after lunch. Please help.,access,access-10
+My user account was disabled by mistake after lunch. A client meeting starts soon.,access,access-10
+My user account was disabled by mistake since the weekend. Please help.,access,access-10
+I need admin rights on the inventory app for a new role.,access,access-11
+I need admin rights on the finance dashboard for a new role. Several people are affected.,access,access-11
+I need admin rights on the CRM for a new role. Several people are affected.,access,access-11
+I need admin rights on the HR portal for a new role. A client meeting starts soon.,access,access-11
+I need admin rights on the reporting tool for a new role. A client meeting starts soon.,access,access-11
+I need admin rights on the HR portal for a new role. Please help.,access,access-11
+The password reset link for the finance dashboard has expired. Please help.,access,access-12
+The password reset link for the CRM has expired. This is urgent.,access,access-12
+The password reset link for the HR portal has expired. Please help.,access,access-12
+The password reset link for the inventory app has expired. Not urgent.,access,access-12
+The password reset link for the payroll system has expired. Not urgent.,access,access-12
+The password reset link for the payroll system has expired. A client meeting starts soon.,access,access-12
+Single sign on rejects my login for the CRM since the weekend. Not urgent.,access,access-13
+Single sign on rejects my login for the inventory app after lunch. Not urgent.,access,access-13
+Single sign on rejects my login for the HR portal since yesterday. Please help.,access,access-13
+Single sign on rejects my login for the payroll system since the weekend. Several people are affected.,access,access-13
+Single sign on rejects my login for the inventory app since the weekend. Several people are affected.,access,access-13
+Single sign on rejects my login for the finance dashboard for the last hour. Please help.,access,access-13
+Please add me to the access group for the reporting tool.,access,access-14
+Please add me to the access group for the inventory app.,access,access-14
+Please add me to the access group for the payroll system. Not urgent.,access,access-14
+Please add me to the access group for the inventory app. A client meeting starts soon.,access,access-14
+Please add me to the access group for the reporting tool. Please help.,access,access-14
+Please add me to the access group for the inventory app. Several people are affected.,access,access-14
+I am asked to verify my identity again and the login fails today. Please help.,access,access-15
+I am asked to verify my identity again and the login fails after lunch.,access,access-15
+I am asked to verify my identity again and the login fails since yesterday. Please help.,access,access-15
+I am asked to verify my identity again and the login fails after lunch. Several people are affected.,access,access-15
+I am asked to verify my identity again and the login fails for the last hour. This is urgent.,access,access-15
+I am asked to verify my identity again and the login fails since yesterday. A client meeting starts soon.,access,access-15
+A contractor needs temporary access to the HR portal. Several people are affected.,access,access-16
+A contractor needs temporary access to the payroll system.,access,access-16
+A contractor needs temporary access to the reporting tool. Please help.,access,access-16
+A contractor needs temporary access to the inventory app.,access,access-16
+A contractor needs temporary access to the payroll system. This is urgent.,access,access-16
+A contractor needs temporary access to the reporting tool. This is urgent.,access,access-16
+My login works for email but the finance dashboard says user not authorised. Please help.,access,access-17
+My login works for email but the HR portal says user not authorised. Please help.,access,access-17
+My login works for email but the payroll system says user not authorised. A client meeting starts soon.,access,access-17
+My login works for email but the HR portal says user not authorised. Several people are affected.,access,access-17
+My login works for email but the reporting tool says user not authorised. Please help.,access,access-17
+My login works for email but the inventory app says user not authorised. Please help.,access,access-17
+I moved to another team and still have the old permissions in the CRM. Several people are affected.,access,access-18
+I moved to another team and still have the old permissions in the reporting tool. A client meeting starts soon.,access,access-18
+I moved to another team and still have the old permissions in the inventory app. Not urgent.,access,access-18
+I moved to another team and still have the old permissions in the inventory app. This is urgent.,access,access-18
+I moved to another team and still have the old permissions in the HR portal.,access,access-18
+I moved to another team and still have the old permissions in the reporting tool. Several people are affected.,access,access-18
+I cannot sign in to my account from my new phone since yesterday. Not urgent.,access,access-19
+I cannot sign in to my account from my new phone since yesterday. A client meeting starts soon.,access,access-19
+I cannot sign in to my account from my new phone since yesterday. Please help.,access,access-19
+I cannot sign in to my account from my new phone today. Not urgent.,access,access-19
+I cannot sign in to my account from my new phone for the last hour. Not urgent.,access,access-19
+I cannot sign in to my account from my new phone after lunch. A client meeting starts soon.,access,access-19

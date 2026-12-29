@@ -1,0 +1,8 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Model Package Group for SageMaker triage releases
+Resources:
+  TriageModelPackageGroup:
+    Type: AWS::SageMaker::ModelPackageGroup
+    Properties:
+      ModelPackageGroupName: !Ref AWS::StackName
+      ModelPackageGroupDescription: Versioned candidates for the incident classifier triage

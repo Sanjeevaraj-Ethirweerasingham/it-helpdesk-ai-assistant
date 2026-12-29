@@ -1,0 +1,115 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Incident assistant with a managed foundation model, guardrail and manual review queue
+Parameters:
+  EndpointName:
+    Type: String
+    Default: incident-triage
+  ModelId:
+    Type: String
+    Description: Bedrock model or inference profile id used through the Converse API
+    Default: global.anthropic.claude-haiku-4-5-20251001-v1:0
+  FaultMode:
+    Type: String
+    Description: Test only. Forces one failure so the safe path can be demonstrated.
+    AllowedValues: [none, model_unavailable, invalid_output, unsafe_output]
+    Default: none
+Resources:
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub '${AWS::StackName}-guardrail'
+      Description: Masks personal data and blocks harmful content for incident notes
+      BlockedInputMessaging: This incident needs a person to review it.
+      BlockedOutputsMessaging: This note needs a person to review it.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: INSULTS, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: SEXUAL, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: PROMPT_ATTACK, InputStrength: MEDIUM, OutputStrength: NONE}
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - {Type: NAME, Action: ANONYMIZE}
+          - {Type: EMAIL, Action: ANONYMIZE}
+          - {Type: PHONE, Action: ANONYMIZE}
+          - {Type: ADDRESS, Action: ANONYMIZE}
+          - {Type: PASSWORD, Action: ANONYMIZE}
+          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK}
+  GuardrailRelease:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+      Description: Version used by the assistant
+  ReviewQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 345600
+  AssistantRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: IncidentAssistant
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: sagemaker:InvokeEndpoint
+                Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:endpoint/${EndpointName}'
+              - Effect: Allow
+                Action: bedrock:ApplyGuardrail
+                Resource: !GetAtt Guardrail.GuardrailArn
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/*'
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !GetAtt ReviewQueue.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt AssistantLogs.Arn
+  AssistantLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}'
+      RetentionInDays: 7
+  Assistant:
+    Type: AWS::Lambda::Function
+    DependsOn: AssistantLogs
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Runtime: python3.13
+      Handler: app.lambda_handler
+      Code: ../src/assistant
+      Role: !GetAtt AssistantRole.Arn
+      Timeout: 60
+      MemorySize: 256
+      Environment:
+        Variables:
+          ENDPOINT_NAME: !Ref EndpointName
+          MODEL_ID: !Ref ModelId
+          GUARDRAIL_ID: !GetAtt Guardrail.GuardrailId
+          GUARDRAIL_VERSION: !GetAtt GuardrailRelease.Version
+          REVIEW_QUEUE_URL: !Ref ReviewQueue
+          MINIMUM_SCORE: '0.45'
+          FAULT_MODE: !Ref FaultMode
+  AssistantUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt Assistant.Arn
+      AuthType: AWS_IAM
+Outputs:
+  Url: {Value: !GetAtt AssistantUrl.FunctionUrl}
+  FunctionName: {Value: !Ref Assistant}
+  ReviewQueueUrl: {Value: !Ref ReviewQueue}
+  GuardrailId: {Value: !GetAtt Guardrail.GuardrailId}
