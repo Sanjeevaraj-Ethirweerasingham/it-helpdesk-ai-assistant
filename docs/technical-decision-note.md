@@ -1,4 +1,4 @@
-# Technical decision note: incident triage
+# Technical decision note: IT Helpdesk AI Assistant
 
 **Use case.** An IT support desk receives free-text incidents. A custom model picks the owning team, and a managed foundation model writes the handover note. A wrong route costs time, so uncertain cases go to a person.
 

@@ -1,4 +1,4 @@
-# Incident triage: from ticket to handover note
+# IT Helpdesk AI Assistant: from ticket to handover note
 
 IT support staff read every ticket, decide which team owns it, and write a handover note.
 This prototype automates both steps and sends anything uncertain to a person.
