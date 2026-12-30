@@ -1,15 +1,31 @@
 # Technical decision note: IT Helpdesk AI Assistant
 
-**Use case.** An IT support desk receives free-text incidents. A custom model picks the owning team, and a managed foundation model writes the handover note. A wrong route costs time, so uncertain cases go to a person.
+Sanjeevaraj Ethirweerasingham (268397R), CS5804 Advanced Deep Learning, Applied AI Deployment
 
-**Architecture.** The platform is AWS, in one Region. SageMaker Pipelines trains and evaluates the classifier. GitHub Actions deploys it separately with short-lived OIDC credentials, so no AWS keys are stored and the deployment role cannot train. The assistant is a Lambda function behind an IAM-authenticated URL. TF-IDF with logistic regression was chosen because it trains in seconds, is easy to explain and is enough to exercise the release process. The foundation model is Google Gemini 3.5 Flash-Lite, called through its API with a key encrypted in AWS. Amazon Nova Lite was the first choice, but the new AWS account had a Bedrock model quota of 0. The provider is one setting, so it can be switched back.
+## Use case
 
-**Registration and release criteria.** A model is registered only if macro F1 is at least 0.80 **and** recall for the weakest team is at least 0.70. Macro F1 treats all four teams equally. The recall limit stops a good average from hiding one team whose tickets are mostly misrouted. Both are measured on phrasings never seen in training. The pipeline and a local script read the same limits file, and a test with shuffled labels proves a bad model is rejected. A passing version is stored as *PendingManualApproval*. The deployment workflow refuses any version that a person has not approved.
+An IT support desk receives problem reports as free text. My own model assigns each report to one of four teams (network, hardware, software or access), and Google Gemini writes a short handover note for that team. If the system is not sure, the report goes to a person.
 
-**Foundation model safety.** Emails, phone numbers, IP addresses, IDs and passwords are masked in code first. The Bedrock guardrail then masks names and addresses and blocks harmful text or prompt attacks. Only this masked text leaves AWS for the model. Its answer must match a strict JSON contract, then pass rules against unsafe advice (such as asking for a password) and a second guardrail check.
+## Architecture
 
-**Failure handling.** Calls have short timeouts and limited retries. If the guardrail, classifier or foundation model fails, or the output is invalid, unsafe or low-confidence (score below 0.45), the masked incident goes to an encrypted review queue with a reason code. The caller gets HTTP 202 and an incident ID. If the guardrail is down, the foundation model is not called.
+I used AWS in one Region. SageMaker Pipelines trains and evaluates the model. Deployment is a separate GitHub Actions workflow that signs in to AWS with short-lived credentials (OIDC), so there are no AWS keys in the repository. The assistant is a Lambda function, and its URL accepts only signed AWS requests. For the classifier I used TF-IDF with logistic regression because it trains in seconds on a small CPU machine and is easy to explain. Amazon Nova Lite was the first choice for the notes, but my new AWS account had a Bedrock model quota of 0, so I changed to Gemini 3.5 Flash-Lite. Its API key is stored encrypted in AWS.
 
-**Rollback.** Every version keeps its model file, image digest and metrics in the registry. To roll back, I would run the deployment workflow with the ARN of the last approved version. SageMaker starts the old version beside the current one and switches only when it is healthy. I would verify it by checking that the endpoint is *InService* on the expected configuration, that a signed test request returns the old `modelVersion`, and that latency and 5xx alarms stay quiet. The bad version would then be marked *Rejected* so it cannot be deployed again.
+## Registration and release criteria
 
-**Limits.** The data is synthetic and small. Results depend on the split, so varied real-world wording is needed before production use.
+A model is registered only if its macro F1 is at least 0.80 and its recall for the weakest team is at least 0.70. Macro F1 gives the four teams equal weight. The recall limit is there because a good average can hide one weak team. The 120 test reports use wordings that were not in the training data. Version 1 scored 0.875 and 0.80. A model trained on shuffled labels scored 0.292 and 0.233 and was rejected. A model that passes still needs a person's approval, and the workflow does not deploy an unapproved version.
+
+## Foundation model safety
+
+The code first masks emails, phone numbers, IP addresses, employee IDs and passwords. Amazon Bedrock Guardrails, which I use only as a safety filter, then masks names and addresses, and it blocks harmful text and prompt attacks. Gemini receives only the masked text. Its reply must be JSON with a summary, an urgency and a first step. Unsafe advice, such as asking for a password, is blocked, and the guardrail also checks the reply.
+
+## Failure handling
+
+Calls to AWS services time out after 12 seconds and are tried at most twice. The Gemini call times out after 20 seconds. If a service fails, the reply is invalid or unsafe, or the model's score is below 0.45, the masked report is saved in an encrypted queue with the reason, and a person handles it. The caller gets HTTP 202 and an incident ID. The guardrail runs first, so nothing is sent to Gemini when the guardrail is down.
+
+## Rollback
+
+The registry keeps the model file, container image and metrics of every version. To roll back, I would run the deployment workflow again with the last approved version. SageMaker starts it next to the current version and moves the traffic once it is healthy. The workflow then sends a test report and fails if the wrong model version answers. I would also check that the endpoint is InService and that a signed request to the assistant returns the old model version. After that I would mark the bad version as Rejected, so it cannot be deployed again.
+
+## Limits
+
+The data is synthetic: 480 reports made from 80 phrasings. On 20 other random splits, only 55% met both limits, so more varied reports are needed before real use.
