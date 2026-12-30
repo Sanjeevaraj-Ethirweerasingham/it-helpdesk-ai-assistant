@@ -21,7 +21,7 @@
 <text x="125" y="545" class="t">Signed call</text><text x="125" y="568" class="s">Lambda URL</text><text x="125" y="587" class="s">AWS IAM only</text>
 <text x="290" y="545" class="t">Mask data</text><text x="290" y="568" class="s">code, then</text><text x="290" y="587" class="s">Bedrock guardrail</text>
 <text x="455" y="545" class="t">Pick team</text><text x="455" y="568" class="s">SageMaker</text><text x="455" y="587" class="s">endpoint</text>
-<text x="650" y="545" class="t">Write note</text><text x="650" y="568" class="s">Bedrock</text><text x="650" y="587" class="s">foundation model</text>
+<text x="650" y="545" class="t">Write note</text><text x="650" y="568" class="s">Google Gemini</text><text x="650" y="587" class="s">foundation model</text>
 <text x="880" y="545" class="t">Check note</text><text x="880" y="568" class="s">JSON contract, rules,</text><text x="880" y="587" class="s">output guardrail</text>
 <text x="1240" y="545" class="t">Return note</text><text x="1240" y="568" class="s">team, urgency,</text><text x="1240" y="587" class="s">first step (HTTP 200)</text>
 <path class="l" d="M200 555H213"/><path class="l" d="M365 555H378"/><path class="l" d="M530 555H558"/><path class="l" d="M740 555H788"/><path class="l" d="M970 555H1138"/><text x="1053" y="545" class="m">valid and safe</text>

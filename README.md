@@ -4,8 +4,9 @@ IT support staff read every ticket, decide which team owns it, and write a hando
 This prototype automates both steps and sends anything uncertain to a person.
 
 - **Own ML model (SageMaker):** picks the team: network, hardware, software or access.
-- **Managed foundation model (Bedrock):** writes a short summary, an urgency and a first check.
-- **Safety:** personal data is masked before the foundation model sees it. Unsafe or invalid output never leaves the service.
+- **Managed foundation model (Google Gemini 3.5 Flash-Lite):** writes a short summary, an urgency and a first check.
+  Amazon Nova Lite on Bedrock is also supported, but new AWS accounts can have a Bedrock model quota of 0.
+- **Safety (Bedrock Guardrails and code):** personal data is masked before the foundation model sees it. Unsafe or invalid output never leaves the service.
 
 All incidents, names, numbers and addresses are fabricated. See [the generator](scripts/generate_dataset.py).
 
@@ -49,7 +50,9 @@ bash scripts/deploy.sh triage-v1
    `AWS_MODEL_EXECUTION_ROLE_ARN`, `TRIAGE_ACCOUNT_ID` and `TRIAGE_STACK`. No access keys are stored.
 3. Review the metrics and approve the package version in the Model Registry.
 4. Run **Deploy approved SageMaker release** in GitHub Actions with the package ARN. An unapproved package is refused.
-5. Deploy the assistant: `bash scripts/deploy-assistant.sh`.
+5. Store a Gemini API key, encrypted in AWS: `bash scripts/store-gemini-key.sh`. It is typed hidden and never enters the repository.
+6. Deploy the assistant: `bash scripts/deploy-assistant.sh`.
+   To use Bedrock instead, first run `export TRIAGE_MODEL_ID=amazon.nova-lite-v1:0`.
 
 Call the assistant. Without a valid AWS signature it answers 403.
 

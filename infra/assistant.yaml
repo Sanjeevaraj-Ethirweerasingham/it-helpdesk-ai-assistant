@@ -7,7 +7,7 @@ Parameters:
   ModelId:
     Type: String
     Description: Bedrock model id (Converse API), or a gemini-* model id (Gemini API)
-    Default: amazon.nova-lite-v1:0
+    Default: gemini-3.5-flash-lite
   GeminiKeyParameter:
     Type: String
     Description: Name of the encrypted SSM parameter that holds the Gemini API key
