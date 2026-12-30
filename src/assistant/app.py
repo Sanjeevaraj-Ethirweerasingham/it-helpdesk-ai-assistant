@@ -9,6 +9,7 @@ import base64
 import json
 import os
 import re
+import urllib.request
 import uuid
 
 TEAMS = {"access", "hardware", "network", "software"}
@@ -128,24 +129,47 @@ def parse_note(raw):
     return note
 
 
-def write_note(bedrock, text, team):
+def ask_bedrock(clients, model_id, prompt):
+    response = clients["bedrock"].converse(
+        modelId=model_id,
+        system=[{"text": SYSTEM_PROMPT}],
+        messages=[{"role": "user", "content": [{"text": prompt}]}],
+        inferenceConfig={"maxTokens": 300, "temperature": 0.0},
+    )
+    return "".join(part.get("text", "") for part in response["output"]["message"]["content"])
+
+
+def ask_gemini(clients, model_id, prompt):
+    """Call the Gemini API. The key lives encrypted in SSM and is read only when needed."""
+    key = clients["ssm"].get_parameter(Name=os.environ["GEMINI_KEY_PARAMETER"], WithDecryption=True)["Parameter"]["Value"]
+    request = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent",
+        data=json.dumps({
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"maxOutputTokens": 1024, "responseMimeType": "application/json"},
+        }).encode(),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        result = json.loads(response.read())
+    parts = result["candidates"][0]["content"]["parts"]
+    return "".join(part.get("text", "") for part in parts if not part.get("thought"))
+
+
+def write_note(clients, text, team):
     """Ask the foundation model for a note, with one retry for a broken contract."""
     fault = os.environ.get("FAULT_MODE", "none")
     model_id = os.environ["MODEL_ID"]
+    ask = ask_gemini if model_id.startswith("gemini-") else ask_bedrock
     if fault == "model_unavailable":
-        model_id = "fault-injection.model-that-does-not-exist-v1:0"
+        model_id += "-does-not-exist"
     prompt = f"Assigned team: {team}\n<incident>\n{text}\n</incident>"
     for attempt in (1, 2):
         try:
-            response = bedrock.converse(
-                modelId=model_id,
-                system=[{"text": SYSTEM_PROMPT}],
-                messages=[{"role": "user", "content": [{"text": prompt}]}],
-                inferenceConfig={"maxTokens": 300, "temperature": 0.0},
-            )
-            raw = "".join(part.get("text", "") for part in response["output"]["message"]["content"])
+            raw = ask(clients, model_id, prompt)
         except Exception as error:
-            log("model_error", errorType=type(error).__name__, attempt=attempt)
+            log("model_error", errorType=type(error).__name__, httpStatus=getattr(error, "code", None), attempt=attempt)
             raise ManualReview("model_unavailable") from error
         if fault == "invalid_output":
             raw = "Sure! The VPN is broken."
@@ -183,8 +207,8 @@ def triage(message, clients, incident_id=None):
                       modelVersion=prediction["modelVersion"])
         if prediction["score"] < float(os.environ.get("MINIMUM_SCORE", "0.45")):
             raise ManualReview("low_confidence")
-        note = check_note(clients["bedrock"], write_note(clients["bedrock"], safe_text, result["team"]))
-        result.update(status="assisted", maskedText=safe_text, note=note)
+        note = check_note(clients["bedrock"], write_note(clients, safe_text, result["team"]))
+        result.update(status="assisted", maskedText=safe_text, note=note, foundationModel=os.environ["MODEL_ID"])
     except ManualReview as stop:
         result.update(status="manual_review", reason=stop.reason)
         clients["sqs"].send_message(
@@ -207,7 +231,8 @@ def lambda_handler(event, _context):
             body = base64.b64decode(body).decode("utf-8")
         payload = json.loads(body)
         message = payload.get("message") if isinstance(payload, dict) else None
-        clients = {"bedrock": client("bedrock-runtime"), "sagemaker": client("sagemaker-runtime"), "sqs": client("sqs")}
+        names = {"bedrock": "bedrock-runtime", "sagemaker": "sagemaker-runtime", "sqs": "sqs", "ssm": "ssm"}
+        clients = {key: client(name) for key, name in names.items()}
         result = triage(message, clients)
     except ValueError as error:
         return respond(400, {"error": str(error) if "message must" in str(error) else "body must be valid JSON"})

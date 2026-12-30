@@ -6,8 +6,12 @@ Parameters:
     Default: incident-triage
   ModelId:
     Type: String
-    Description: Bedrock model or inference profile id used through the Converse API
+    Description: Bedrock model id (Converse API), or a gemini-* model id (Gemini API)
     Default: amazon.nova-lite-v1:0
+  GeminiKeyParameter:
+    Type: String
+    Description: Name of the encrypted SSM parameter that holds the Gemini API key
+    Default: /incident-triage/gemini-api-key
   FaultMode:
     Type: String
     Description: Test only. Forces one failure so the safe path can be demonstrated.
@@ -73,6 +77,9 @@ Resources:
                   - !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}'
                   - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/*'
               - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GeminiKeyParameter}'
+              - Effect: Allow
                 Action: sqs:SendMessage
                 Resource: !GetAtt ReviewQueue.Arn
               - Effect: Allow
@@ -103,6 +110,7 @@ Resources:
           REVIEW_QUEUE_URL: !Ref ReviewQueue
           MINIMUM_SCORE: '0.45'
           FAULT_MODE: !Ref FaultMode
+          GEMINI_KEY_PARAMETER: !Ref GeminiKeyParameter
   AssistantUrl:
     Type: AWS::Lambda::Url
     Properties:

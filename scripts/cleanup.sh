@@ -15,6 +15,7 @@ remove() {
 bucket=$(aws cloudformation describe-stacks --stack-name "$stack-assets" \
   --query "Stacks[0].Outputs[?OutputKey=='ArtifactBucket'].OutputValue | [0]" --output text)
 remove "$stack-assistant"
+aws ssm delete-parameter --name /incident-triage/gemini-api-key 2>/dev/null || true
 remove "$stack"
 remove "$stack-github-iam"
 remove "$stack-pipeline"

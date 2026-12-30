@@ -123,3 +123,37 @@ def test_contract_is_strict(change):
 
 def test_bad_request_is_rejected():
     assert app.lambda_handler({"body": "{"}, None)["statusCode"] == 400
+
+
+class Parameters:
+    def get_parameter(self, **_):
+        return {"Parameter": {"Value": "test-key"}}
+
+
+def test_gemini_gets_only_masked_text_and_its_note_is_checked(monkeypatch):
+    sent = []
+
+    def fake_open(request, timeout):
+        sent.append(request)
+        reply = {"candidates": [{"content": {"parts": [{"text": "x", "thought": True}, {"text": json.dumps(GOOD_NOTE)}]}}]}
+        return io.BytesIO(json.dumps(reply).encode())
+
+    monkeypatch.setenv("MODEL_ID", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("GEMINI_KEY_PARAMETER", "/key")
+    monkeypatch.setattr(app.urllib.request, "urlopen", fake_open)
+    clients = {"bedrock": Bedrock(), "sagemaker": SageMaker(), "sqs": Queue(), "ssm": Parameters()}
+    result = app.triage("VPN is down, mail nimal@example.com", clients)
+    assert result["status"] == "assisted" and result["foundationModel"] == "gemini-3.5-flash-lite"
+    assert b"nimal@example.com" not in sent[0].data and b"[EMAIL]" in sent[0].data
+    assert "test-key" not in sent[0].full_url and not clients["bedrock"].prompts
+
+
+def test_gemini_failure_goes_to_review(monkeypatch):
+    def broken(request, timeout):
+        raise TimeoutError
+
+    monkeypatch.setenv("MODEL_ID", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("GEMINI_KEY_PARAMETER", "/key")
+    monkeypatch.setattr(app.urllib.request, "urlopen", broken)
+    clients = {"bedrock": Bedrock(), "sagemaker": SageMaker(), "sqs": Queue(), "ssm": Parameters()}
+    assert app.triage("VPN is down", clients)["reason"] == "model_unavailable"
